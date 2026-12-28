@@ -1,4 +1,4 @@
-// ===== Admin panel: users, interests, chat =====
+// ===== Admin panel: users, interests =====
 (async function () {
   if (!window.ALO_READY) { window.location.href = "auth.html"; return; }
   const me = await getSessionUser();
@@ -8,24 +8,20 @@
   document.getElementById("signout").addEventListener("click", e => { e.preventDefault(); signOut(); });
 
   const $ = id => document.getElementById(id);
-  let users = [], interests = [], unread = {};   // unread[userId] = count
+  let users = [], interests = [];
   let activeId = null;
-  const seen = new Set();
   const statuses = [["new", "New"], ["contacted", "Contacted"], ["applied", "Applied"], ["enrolled", "Enrolled"]];
 
   // Program filter options
   $("u-program").innerHTML += ALO_PROGRAMS.map(p => `<option value="${p.id}">${escapeHtml(p.title)}</option>`).join("");
 
   async function loadAll() {
-    const [u, i, m] = await Promise.all([
+    const [u, i] = await Promise.all([
       sb.from("profiles").select("*").eq("is_admin", false).order("created_at", { ascending: false }),
-      sb.from("interests").select("*"),
-      sb.from("messages").select("user_id, sender_id").eq("is_read", false)
+      sb.from("interests").select("*")
     ]);
     if (u.error) { $("user-rows").innerHTML = `<tr><td colspan="5">Couldn't load users: ${escapeHtml(u.error.message)}</td></tr>`; return; }
     users = u.data; interests = i.data || [];
-    unread = {};
-    (m.data || []).forEach(r => { if (r.sender_id === r.user_id) unread[r.user_id] = (unread[r.user_id] || 0) + 1; });
     renderStats(); renderUsers(); renderByProgram();
     if (activeId) renderDetailInfo();
   }
@@ -34,18 +30,15 @@
     const weekAgo = Date.now() - 7 * 864e5;
     $("st-users").textContent = users.length;
     $("st-interests").textContent = interests.length;
-    $("st-unread").textContent = Object.values(unread).reduce((a, b) => a + b, 0);
     $("st-new").textContent = users.filter(u => new Date(u.created_at).getTime() > weekAgo).length;
   }
 
   function filteredUsers() {
     const q = $("u-search").value.trim().toLowerCase();
     const prog = $("u-program").value;
-    const onlyUnread = $("u-unread").checked;
     return users.filter(u => {
       if (q && !`${u.full_name} ${u.phone} ${u.district} ${u.email}`.toLowerCase().includes(q)) return false;
       if (prog && !interests.some(i => i.user_id === u.id && i.program_id === prog)) return false;
-      if (onlyUnread && !unread[u.id]) return false;
       return true;
     });
   }
@@ -55,9 +48,8 @@
     if (!rows.length) { $("user-rows").innerHTML = `<tr><td colspan="5" class="muted">No users match. Clear the search or filters.</td></tr>`; return; }
     $("user-rows").innerHTML = rows.map(u => {
       const count = interests.filter(i => i.user_id === u.id).length;
-      const badge = unread[u.id] ? ` <span class="badge" title="Unread messages">${unread[u.id]}</span>` : "";
       return `<tr class="user-row ${u.id === activeId ? "active" : ""}" data-id="${u.id}" tabindex="0">
-        <td><strong>${escapeHtml(u.full_name || "No name")}</strong>${badge}<br><span class="small muted">${escapeHtml(u.phone || u.email || "")}</span></td>
+        <td><strong>${escapeHtml(u.full_name || "No name")}</strong><br><span class="small muted">${escapeHtml(u.phone || u.email || "")}</span></td>
         <td>${escapeHtml(u.district || "–")}</td>
         <td>${u.gpa ?? "–"}</td>
         <td>${count}</td>
@@ -76,7 +68,7 @@
       : `<tr><td colspan="4" class="muted">No programs saved yet.</td></tr>`;
   }
 
-  ["u-search", "u-program", "u-unread"].forEach(id => $(id).addEventListener("input", renderUsers));
+  ["u-search", "u-program"].forEach(id => $(id).addEventListener("input", renderUsers));
   $("user-rows").addEventListener("click", e => { const r = e.target.closest(".user-row"); if (r) openUser(r.dataset.id); });
   $("user-rows").addEventListener("keydown", e => { const r = e.target.closest(".user-row"); if (r && e.key === "Enter") openUser(r.dataset.id); });
 
@@ -106,62 +98,13 @@
     toast("Status updated.");
   });
 
-  function addMessage(m) {
-    if (seen.has(m.id)) return;
-    seen.add(m.id);
-    const fromUser = m.sender_id === m.user_id;
-    const div = document.createElement("div");
-    div.className = "msg " + (fromUser ? "them" : "me");
-    const u = users.find(x => x.id === m.user_id);
-    div.innerHTML = `${escapeHtml(m.body)}<time>${fromUser ? escapeHtml((u && u.full_name) || "User") : "Counsellor"} · ${formatTime(m.created_at)}</time>`;
-    $("chat-log").appendChild(div);
-    $("chat-log").scrollTop = $("chat-log").scrollHeight;
-  }
-
   async function openUser(id) {
     activeId = id;
     $("detail-empty").hidden = true;
     $("detail-body").hidden = false;
     renderDetailInfo(); renderUsers();
-    $("chat-log").innerHTML = ""; seen.clear();
-    const { data } = await sb.from("messages").select("*").eq("user_id", id).order("created_at");
-    if (!data || !data.length) $("chat-log").innerHTML = `<p class="small muted" style="margin:auto;text-align:center">No messages yet. You can start the conversation.</p>`;
-    else data.forEach(addMessage);
-    if (unread[id]) {
-      await sb.from("messages").update({ is_read: true }).eq("user_id", id).eq("sender_id", id).eq("is_read", false);
-      delete unread[id]; renderStats(); renderUsers();
-    }
     if (window.innerWidth < 980) $("detail").scrollIntoView({ behavior: "smooth" });
   }
-
-  $("chat-form").addEventListener("submit", async e => {
-    e.preventDefault();
-    const input = $("chat-input"), body = input.value.trim();
-    if (!body || !activeId) return;
-    input.value = "";
-    const { data, error } = await sb.from("messages").insert({ user_id: activeId, sender_id: me.id, body }).select().single();
-    if (error) { input.value = body; return toast("Message not sent: " + error.message); }
-    const intro = $("chat-log").querySelector("p"); if (intro) intro.remove();
-    addMessage(data);
-  });
-
-  // ---- Live updates for all conversations ----
-  sb.channel("admin-chat")
-    .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, async payload => {
-      const m = payload.new;
-      if (m.user_id === activeId) {
-        const intro = $("chat-log").querySelector("p"); if (intro) intro.remove();
-        addMessage(m);
-        if (m.sender_id === m.user_id) await sb.from("messages").update({ is_read: true }).eq("id", m.id);
-      } else if (m.sender_id === m.user_id) {
-        unread[m.user_id] = (unread[m.user_id] || 0) + 1;
-        if (!users.some(u => u.id === m.user_id)) await loadAll();
-        renderStats(); renderUsers();
-        const u = users.find(x => x.id === m.user_id);
-        toast(`New message from ${(u && u.full_name) || "a user"}.`);
-      }
-    })
-    .subscribe();
 
   // ---- CSV export ----
   $("export").addEventListener("click", () => {

@@ -254,18 +254,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--violet); outline
 .saved-list li { display: flex; justify-content: space-between; gap: .75rem; align-items: center; padding: .75rem 0; border-bottom: 1px solid var(--line); }
 .saved-list li:last-child { border-bottom: 0; }
 
-/* Chat */
-.chat { display: flex; flex-direction: column; height: 460px; }
-.chat-log { flex: 1; overflow-y: auto; padding: .75rem; background: var(--lav-50); border-radius: var(--r-sm); display: flex; flex-direction: column; gap: .5rem; }
-.msg { max-width: 80%; padding: .55rem .85rem; border-radius: 14px; font-size: .97rem; line-height: 1.45; word-wrap: break-word; }
-.msg time { display: block; font-size: .72rem; opacity: .75; margin-top: .2rem; }
-.msg.me { align-self: flex-end; background: var(--violet); color: var(--white); border-bottom-right-radius: 4px; }
-.msg.them { align-self: flex-start; background: var(--white); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
-.chat-form { display: flex; gap: .5rem; margin-top: .75rem; }
-.chat-form input { flex: 1; }
-
 /* Admin */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.25rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.25rem; }
 @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; } }
 .stat { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1rem 1.1rem; }
 .stat b { display: block; font: 700 1.8rem var(--font-display); color: var(--violet-dark); }
@@ -277,7 +267,6 @@ th, td { text-align: left; padding: .7rem .6rem; border-bottom: 1px solid var(--
 th { font-weight: 700; color: var(--muted); font-size: .85rem; }
 tr.user-row { cursor: pointer; }
 tr.user-row:hover, tr.user-row.active { background: var(--lav-50); }
-.badge { display: inline-block; min-width: 1.4rem; padding: 0 .4rem; border-radius: 999px; background: var(--rose); color: var(--white); font-size: .75rem; font-weight: 700; text-align: center; }
 .detail-grid { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; font-size: .95rem; margin-bottom: 1rem; }
 .detail-grid dt { color: var(--muted); }
 .detail-grid dd { margin: 0; font-weight: 600; }

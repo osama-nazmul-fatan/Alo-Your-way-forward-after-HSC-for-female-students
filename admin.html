@@ -32,7 +32,7 @@
     <div class="app-head">
       <div>
         <h1 style="font-size:clamp(1.8rem,4vw,2.4rem)">Admin panel</h1>
-        <p class="muted" style="margin:0">See who is interested in what, and reply to questions.</p>
+        <p class="muted" style="margin:0">See who is interested in what, and update their progress.</p>
       </div>
       <button class="btn btn-outline" id="export">Download users as CSV</button>
     </div>
@@ -40,7 +40,6 @@
     <div class="stats">
       <div class="stat"><b id="st-users">–</b><span class="small muted">Registered users</span></div>
       <div class="stat"><b id="st-interests">–</b><span class="small muted">Programs saved</span></div>
-      <div class="stat"><b id="st-unread">–</b><span class="small muted">Unread messages</span></div>
       <div class="stat"><b id="st-new">–</b><span class="small muted">Joined in last 7 days</span></div>
     </div>
 
@@ -51,7 +50,6 @@
           <div class="field"><label for="u-search">Search name, phone, district</label><input id="u-search" type="search"></div>
           <div class="field"><label for="u-program">Interested in</label><select id="u-program"><option value="">Any program</option></select></div>
         </div>
-        <label class="check" style="margin-bottom:1rem"><input type="checkbox" id="u-unread"> Only users waiting for a reply</label>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Name</th><th>District</th><th>GPA</th><th>Saved</th><th>Joined</th></tr></thead>
@@ -62,20 +60,11 @@
 
       <section class="panel" id="detail" aria-labelledby="detail-title">
         <h2 id="detail-title">Select a user</h2>
-        <p class="muted" id="detail-empty">Choose someone from the list to see her details, the programs she saved, and to chat with her.</p>
+        <p class="muted" id="detail-empty">Choose someone from the list to see her details and the programs she saved.</p>
         <div id="detail-body" hidden>
           <dl class="detail-grid" id="detail-info"></dl>
           <h3>Saved programs</h3>
           <div class="table-wrap"><table><thead><tr><th>Program</th><th>Status</th></tr></thead><tbody id="detail-interests"></tbody></table></div>
-          <h3 style="margin-top:1.25rem">Chat</h3>
-          <div class="chat">
-            <div class="chat-log" id="chat-log" aria-live="polite"></div>
-            <form class="chat-form" id="chat-form">
-              <label for="chat-input" class="sr-only">Reply</label>
-              <input id="chat-input" autocomplete="off" maxlength="2000" placeholder="Write your advice">
-              <button class="btn btn-primary" type="submit">Send</button>
-            </form>
-          </div>
         </div>
       </section>
 

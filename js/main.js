@@ -95,7 +95,7 @@
     const { error } = await sb.from("interests").insert({ user_id: currentUser.id, program_id: id });
     if (error && !String(error.message).includes("duplicate")) { btn.disabled = false; toast("Couldn't save. Check your connection and try again."); return; }
     savedIds.add(id);
-    toast("Saved. A counsellor can now help you with this program.");
+    toast("Saved. You can find it on your dashboard.");
     render();
   });
 
@@ -129,7 +129,7 @@
     state.cat = "all";
     tabsEl.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.cat === "all"));
     resetBtn.hidden = false;
-    subEl.textContent = `Your ${scored.length} best matches, most suitable first. Save the ones you like so a counsellor can help.`;
+    subEl.textContent = `Your ${scored.length} best matches, most suitable first. Save the ones you like to keep track of them.`;
     render();
     document.getElementById("explore").scrollIntoView({ behavior: "smooth" });
   });

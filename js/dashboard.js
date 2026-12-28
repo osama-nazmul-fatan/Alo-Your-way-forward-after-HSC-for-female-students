@@ -17,7 +17,7 @@
   }
 
   // ---- Saved programs ----
-  const statusText = { new: "Saved", contacted: "Counsellor in touch", applied: "Applied", enrolled: "Enrolled" };
+  const statusText = { new: "Saved", contacted: "Contacted", applied: "Applied", enrolled: "Enrolled" };
   const savedList = document.getElementById("saved-list");
   async function loadSaved() {
     const { data, error } = await sb.from("interests").select("id, program_id, status, created_at").eq("user_id", user.id).order("created_at", { ascending: false });
