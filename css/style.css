@@ -172,9 +172,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--violet); outline
 .bar-row { display: grid; grid-template-columns: 200px 1fr; gap: 1rem; align-items: center; }
 .bar-label { font-weight: 600; }
 .bar { height: 44px; border-radius: 999px; display: flex; align-items: center; padding-left: 1rem; font-weight: 700; color: var(--white); }
-.bar-seats { background: var(--violet); width: 100%; }
-.bar-pass { background: var(--rose); width: 55%; }
-.bar-public { background: var(--pink-200); color: var(--plum); width: 7%; min-width: 120px; }
+.bar-seats { background: var(--violet); width: 10%; min-width: 100px; }
+.bar-pass { background: var(--rose); width: 100%; }
+.bar-public { background: var(--pink-200); color: var(--plum); width: 11%; white-space: nowrap; padding-right: 1rem; box-sizing: border-box; min-width: max-content; }
 @media (max-width: 640px) { .bar-row { grid-template-columns: 1fr; gap: .35rem; } }
 
 /* ===== Explorer ===== */
