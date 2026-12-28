@@ -31,7 +31,7 @@ Yet seats and funding exist. Scholarships, stipends, diplomas, national universi
 | Layer | Technology |
 | --- | --- |
 | Frontend | HTML, CSS, vanilla JavaScript |
-| Fonts | Baloo Da 2, Hind Siliguri (Google Fonts, Bangla + Latin) |
+| Fonts | Playfair Display (titles), Open Sans (text), Baloo Da 2 and Hind Siliguri (Bangla) |
 | Authentication | Supabase Auth (email and password) |
 | Database | Supabase (PostgreSQL) with Row Level Security |
 | Hosting | Netlify |
