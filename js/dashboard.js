@@ -1,4 +1,4 @@
-// ===== User dashboard: saved programs, profile, counsellor chat =====
+// ===== User dashboard: saved programs, profile =====
 (async function () {
   if (!window.ALO_READY) { window.location.href = "auth.html"; return; }
   const user = await getSessionUser();
@@ -71,49 +71,5 @@
     }).eq("id", user.id);
     if (error) return showFormMsg(f("profile-msg"), "Couldn't save your details: " + error.message);
     showFormMsg(f("profile-msg"), "Your details are saved.", "ok");
-  });
-
-  // ---- Chat ----
-  const log = f("chat-log");
-  const seen = new Set();
-  function addMessage(m) {
-    if (seen.has(m.id)) return;
-    seen.add(m.id);
-    const mine = m.sender_id === user.id;
-    const div = document.createElement("div");
-    div.className = "msg " + (mine ? "me" : "them");
-    div.innerHTML = `${escapeHtml(m.body)}<time>${mine ? "You" : "Counsellor"} · ${formatTime(m.created_at)}</time>`;
-    log.appendChild(div);
-    log.scrollTop = log.scrollHeight;
-  }
-  async function markRead() {
-    await sb.from("messages").update({ is_read: true }).eq("user_id", user.id).neq("sender_id", user.id).eq("is_read", false);
-  }
-  const { data: history } = await sb.from("messages").select("*").eq("user_id", user.id).order("created_at");
-  if (!history || !history.length) {
-    log.innerHTML = `<p class="small muted" style="margin:auto;text-align:center">Send your first question. For example: "I got GPA 4.2 in humanities. Which free options can I apply for?"</p>`;
-  } else {
-    history.forEach(addMessage);
-    markRead();
-  }
-
-  sb.channel("my-chat")
-    .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: `user_id=eq.${user.id}` }, payload => {
-      const intro = log.querySelector("p"); if (intro) intro.remove();
-      addMessage(payload.new);
-      if (payload.new.sender_id !== user.id) { markRead(); toast("New reply from your counsellor."); }
-    })
-    .subscribe();
-
-  f("chat-form").addEventListener("submit", async e => {
-    e.preventDefault();
-    const input = f("chat-input");
-    const body = input.value.trim();
-    if (!body) return;
-    input.value = "";
-    const { data, error } = await sb.from("messages").insert({ user_id: user.id, sender_id: user.id, body }).select().single();
-    if (error) { input.value = body; toast("Message not sent. Check your connection and try again."); return; }
-    const intro = log.querySelector("p"); if (intro) intro.remove();
-    addMessage(data);
   });
 })();

@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%236A4FB6'/><circle cx='32' cy='32' r='12' fill='%23F7CDE1'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Baloo+Da+2:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -20,7 +20,6 @@
       </button>
       <ul class="nav-links" id="nav-links">
         <li><a href="index.html#explore">Find programs</a></li>
-        <li><a href="#chat-panel">Counsellor chat</a></li>
         <li><a href="#" id="signout" class="btn btn-outline btn-sm">Sign out</a></li>
       </ul>
     </nav>
@@ -36,22 +35,9 @@
     </div>
 
     <div class="app-grid">
-      <section class="panel" aria-labelledby="saved-title">
+      <section class="panel panel-wide" aria-labelledby="saved-title">
         <h2 id="saved-title">Programs you saved</h2>
         <ul class="saved-list" id="saved-list"><li class="muted">Loading…</li></ul>
-      </section>
-
-      <section class="panel" id="chat-panel" aria-labelledby="chat-title">
-        <h2 id="chat-title">Ask a counsellor</h2>
-        <p class="small muted">Ask anything about admission, scholarships or training. A counsellor usually replies within a day.</p>
-        <div class="chat">
-          <div class="chat-log" id="chat-log" aria-live="polite"></div>
-          <form class="chat-form" id="chat-form">
-            <label for="chat-input" class="sr-only">Message</label>
-            <input id="chat-input" autocomplete="off" maxlength="2000" placeholder="Type your question">
-            <button class="btn btn-primary" type="submit">Send</button>
-          </form>
-        </div>
       </section>
 
       <section class="panel panel-wide" aria-labelledby="profile-title">

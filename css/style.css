@@ -16,8 +16,8 @@
   --good: #2F7A55;
   --warn: #9A5B00;
 
-  --font-display: "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
-  --font-body: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Playfair Display", "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
+  --font-body: "Playfair Display", "Hind Siliguri", Georgia, serif;
 
   --r-lg: 28px;
   --r-md: 16px;
@@ -32,6 +32,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font-body);
+  font-variant-numeric: lining-nums;
   font-size: 1.0625rem;
   line-height: 1.65;
   color: var(--plum);
@@ -295,7 +296,7 @@ tr.user-row:hover, tr.user-row.active { background: var(--lav-50); }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* ===== Fixes after testing ===== */
-section[id], [id="chat-panel"] { scroll-margin-top: 84px; }
+section[id] { scroll-margin-top: 84px; }
 input:not([type="checkbox"]):not([type="radio"]), select { height: 48px; }
 .nav-links a.btn-primary, .nav-links a.btn-primary:hover { color: var(--white); }
 .filters .search { flex: 1 1 260px; }
