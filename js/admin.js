@@ -21,7 +21,9 @@
       sb.from("interests").select("*")
     ]);
     if (u.error) { $("user-rows").innerHTML = `<tr><td colspan="5">Couldn't load users: ${escapeHtml(u.error.message)}</td></tr>`; return; }
-    users = u.data; interests = i.data || [];
+    users = u.data;
+    const ids = new Set(users.map(x => x.id));
+    interests = (i.data || []).filter(r => ids.has(r.user_id));   // leave out admin accounts
     renderStats(); renderUsers(); renderByProgram();
     if (activeId) renderDetailInfo();
   }
