@@ -135,32 +135,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--violet); outline
   content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%;
   background: var(--pink-100); right: -140px; top: -160px; z-index: -1;
 }
-.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
 .hero-lede { font-size: 1.2rem; color: var(--muted); max-width: 48ch; }
 .hero-bn { font-family: var(--font-display); color: var(--rose); font-size: 1.15rem; font-weight: 600; margin-bottom: .75rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
-
-/* Pathway finder card (the one bold element) */
-.finder {
-  background: var(--violet); color: var(--white);
-  border-radius: var(--r-lg); padding: clamp(1.4rem, 3vw, 2rem);
-  box-shadow: 0 24px 60px -24px rgba(79, 56, 147, .55);
-}
-.finder h2 { color: var(--white); font-size: 1.6rem; margin-bottom: .25rem; }
-.finder p { color: var(--lav-100); font-size: .98rem; }
-.finder label { color: var(--white); }
-.finder select, .finder input { border-color: transparent; }
-.finder .btn { width: 100%; margin-top: .5rem; background: var(--pink-200); color: var(--plum); }
-.finder .btn:hover { background: var(--white); color: var(--plum); }
-.seg { display: flex; gap: .5rem; flex-wrap: wrap; }
-.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.seg label {
-  flex: 1; text-align: center; margin: 0; cursor: pointer; font-weight: 500;
-  padding: .6rem .5rem; border-radius: 999px; background: rgba(255,255,255,.14); min-width: 90px;
-}
-.seg input:checked + label { background: var(--white); color: var(--violet-dark); font-weight: 700; }
-.seg input:focus-visible + label { outline: 3px solid var(--pink-200); outline-offset: 2px; }
 
 /* ===== Sections ===== */
 .section { padding: clamp(3rem, 7vw, 5.5rem) 0; }

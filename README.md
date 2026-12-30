@@ -10,7 +10,6 @@ Yet seats and funding exist. Scholarships, stipends, diplomas, national universi
 ## Features
 
 ### For young women
-- **Pathway Finder:** five questions (GPA, HSC group, need to earn soon, device, ability to relocate) return a ranked list of matching programs.
 - **Program explorer:** universities, scholarships, diplomas and skills training, with filters for *free or paid stipend*, *phone is enough* and *earn within a year*.
 - **Save programs:** keep a personal list and track its status (Saved, Contacted, Applied, Enrolled).
 - **Earning guide:** the route from a new skill to first income, freelancing requirements and scam warnings.
